@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RoyalLife – Live the Crown</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash-screen" class="screen active">
+  <div class="splash-crown">👑</div>
+  <h1 class="splash-title">RoyalLife</h1>
+  <p class="splash-sub">Live the Crown</p>
+  <button class="btn-primary" onclick="showScreen('new-game')">New Life</button>
+  <button class="btn-secondary" onclick="loadGame()">Continue</button>
+</div>
+
+<!-- NEW GAME SCREEN -->
+<div id="new-game" class="screen">
+  <div class="screen-header">
+    <h2>New Life</h2>
+    <p>Choose your kingdom and bloodline</p>
+  </div>
+
+  <div class="form-group">
+    <label>Your Name</label>
+    <input type="text" id="player-name" placeholder="Enter name..." maxlength="20">
+  </div>
+
+  <div class="form-group">
+    <label>Gender</label>
+    <div class="btn-row">
+      <button class="btn-choice selected" data-gender="male" onclick="selectGender('male')">♂ Male</button>
+      <button class="btn-choice" data-gender="female" onclick="selectGender('female')">♀ Female</button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Kingdom</label>
+    <select id="kingdom-select">
+      <option value="britannia">🏰 Britannia</option>
+      <option value="franconia">⚜️ Franconia</option>
+      <option value="iberia">🌞 Iberia</option>
+      <option value="nordheim">❄️ Nordheim</option>
+      <option value="orientalis">🌸 Orientalis</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Birth Title</label>
+    <div class="btn-row">
+      <button class="btn-choice selected" data-title="prince" onclick="selectTitle('prince')">👑 Prince/Princess</button>
+      <button class="btn-choice" data-title="duke" onclick="selectTitle('duke')">🏰 Duke/Duchess</button>
+      <button class="btn-choice" data-title="noble" onclick="selectTitle('noble')">⚜️ Noble</button>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="startGame()" style="margin-top:1rem;">Begin Royal Life</button>
+  <button class="btn-back" onclick="showScreen('splash-screen')">← Back</button>
+</div>
+
+<!-- MAIN GAME SCREEN -->
+<div id="main-game" class="screen">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <div class="avatar-circle" id="player-avatar">👑</div>
+      <div>
+        <div class="player-name-display" id="display-name">Prince Erik</div>
+        <div class="player-info-sub" id="display-info">Age 0 · Britannia</div>
+      </div>
+    </div>
+    <div class="top-bar-right">
+      <div class="gold-display">💰 <span id="display-gold">0</span></div>
+    </div>
+  </div>
+
+  <!-- SEASON BANNER -->
+  <div class="season-banner" id="season-banner">
+    <span id="season-text">🌸 The Spring of Your Birth</span>
+    <span class="season-days" id="season-days">26d remaining</span>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-emoji">😊</span>
+      <div class="stat-bar-wrap">
+        <div class="stat-bar happiness" id="bar-happiness" style="width:80%"></div>
+      </div>
+      <span class="stat-pct" id="pct-happiness">80%</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-emoji">❤️</span>
+      <div class="stat-bar-wrap">
+        <div class="stat-bar health" id="bar-health" style="width:90%"></div>
+      </div>
+      <span class="stat-pct" id="pct-health">90%</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-emoji">📚</span>
+      <div class="stat-bar-wrap">
+        <div class="stat-bar smarts" id="bar-smarts" style="width:75%"></div>
+      </div>
+      <span class="stat-pct" id="pct-smarts">75%</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-emoji">✨</span>
+      <div class="stat-bar-wrap">
+        <div class="stat-bar looks" id="bar-looks" style="width:70%"></div>
+      </div>
+      <span class="stat-pct" id="pct-looks">70%</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-emoji">👑</span>
+      <div class="stat-bar-wrap">
+        <div class="stat-bar prestige" id="bar-prestige" style="width:60%"></div>
+      </div>
+      <span class="stat-pct" id="pct-prestige">60%</span>
+    </div>
+  </div>
+
+  <!-- LIFE LOG -->
+  <div class="life-log" id="life-log">
+    <div class="life-log-inner" id="life-log-inner">
+      <!-- Events appended here -->
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="showTab('occupation')">
+      <span class="nav-icon">🏛️</span>
+      <span>Court</span>
+    </button>
+    <button class="nav-btn" onclick="showTab('assets')">
+      <span class="nav-icon">🏰</span>
+      <span>Assets</span>
+    </button>
+    <button class="age-btn" onclick="ageUp()">
+      <div class="age-btn-inner">
+        <span style="font-size:28px;">+</span>
+        <span style="font-size:11px;margin-top:-4px;">Age</span>
+      </div>
+    </button>
+    <button class="nav-btn" onclick="showTab('relationships')">
+      <span class="nav-icon">💕</span>
+      <span>Allies</span>
+    </button>
+    <button class="nav-btn" onclick="showTab('activities')">
+      <span class="nav-icon">⚔️</span>
+      <span>Deeds</span>
+    </button>
+  </div>
+</div>
+
+<!-- COURT TAB (Occupation/Royal Duties) -->
+<div id="tab-occupation" class="tab-panel hidden">
+  <div class="tab-header">
+    <button class="tab-back" onclick="closeTab()">✕</button>
+    <h3>Royal Court</h3>
+  </div>
+  <div id="occupation-content" class="tab-content"></div>
+</div>
+
+<!-- ASSETS TAB -->
+<div id="tab-assets" class="tab-panel hidden">
+  <div class="tab-header">
+    <button class="tab-back" onclick="closeTab()">✕</button>
+    <h3>Royal Assets</h3>
+  </div>
+  <div id="assets-content" class="tab-content"></div>
+</div>
+
+<!-- RELATIONSHIPS TAB -->
+<div id="tab-relationships" class="tab-panel hidden">
+  <div class="tab-header">
+    <button class="tab-back" onclick="closeTab()">✕</button>
+    <h3>Royal Allies & Family</h3>
+  </div>
+  <div id="relationships-content" class="tab-content"></div>
+</div>
+
+<!-- ACTIVITIES TAB -->
+<div id="tab-activities" class="tab-panel hidden">
+  <div class="tab-header">
+    <button class="tab-back" onclick="closeTab()">✕</button>
+    <h3>Royal Deeds</h3>
+  </div>
+  <div id="activities-content" class="tab-content"></div>
+</div>
+
+<!-- EVENT MODAL -->
+<div id="event-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-emoji" id="modal-emoji">👑</div>
+    <h3 id="modal-title">Event Title</h3>
+    <p id="modal-body">Event description goes here.</p>
+    <div id="modal-choices" class="modal-choices"></div>
+  </div>
+</div>
+
+<!-- DEATH SCREEN -->
+<div id="death-screen" class="screen hidden">
+  <div class="death-content">
+    <div style="font-size:64px;">⚰️</div>
+    <h2 id="death-title">The King Has Passed</h2>
+    <p id="death-summary"></p>
+    <div class="death-stats" id="death-stats"></div>
+    <button class="btn-primary" onclick="showScreen('new-game')">New Life</button>
+    <button class="btn-secondary" onclick="showScreen('splash-screen')">Main Menu</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
